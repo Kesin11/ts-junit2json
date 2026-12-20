@@ -23,14 +23,14 @@ jobs:
       image: "node:${{ matrix.container_tag }}"
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
     - name: Show node env
       run: |
         node -v
         npm -v
     - run: npm ci
     - run: npm run test
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@v7.0.2
       with:
         name: "junit test reports node ${{ matrix.container_tag }}"
         path: junit
@@ -39,8 +39,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v6
+    - uses: actions/checkout@v7.0.1
+    - uses: actions/setup-node@v6.5.0
       with:
         node-version-file: .tool-versions
     - run: npm ci
