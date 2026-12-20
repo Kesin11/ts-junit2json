@@ -4,6 +4,7 @@
     "github>Kesin11/renovate-config:oss",
     "schedule:weekends"
   ],
+  "platformAutomerge": true,
   "packageRules": [
     {
       "matchPackageNames": ["@types/node"],
