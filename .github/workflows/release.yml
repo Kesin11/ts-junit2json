@@ -14,7 +14,7 @@ jobs:
       tag_name: ${{ steps.release-drafter.outputs.tag_name }}
     steps:
       # Get next version
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v7.11.0
         id: release-drafter
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,12 +38,12 @@ jobs:
           echo "VERSION=${TAG_NAME:1}" >> $GITHUB_ENV
 
       # Use GitHub App for bypassing ruleset guard when git push by npm publish
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@v3.5.0
         id: app-token
         with:
           client-id: ${{ secrets.BYPASS_APP_ID }}
           private-key: ${{ secrets.BYPASS_APP_PRIVATE_KEY }}
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: master
           token: ${{ steps.app-token.outputs.token }}
@@ -52,7 +52,7 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6.5.0
         with:
           node-version-file: .tool-versions
           registry-url: 'https://registry.npmjs.org'
@@ -67,7 +67,7 @@ jobs:
           git push origin master
 
       # Publish github releases. Also tag will be created.
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v7.11.0
         with:
           publish: true
         env:

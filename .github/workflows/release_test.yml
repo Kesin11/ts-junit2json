@@ -12,8 +12,8 @@ jobs:
       id-token: write
     if: github.event_name == 'workflow_dispatch'
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v6.5.0
         with:
           node-version-file: .tool-versions
           registry-url: 'https://registry.npmjs.org'
