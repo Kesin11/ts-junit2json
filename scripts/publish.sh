@@ -32,8 +32,8 @@ git add jsr.json package*.json
 ACTUAL_VERSION=$(jq -r '.version' package.json)
 git commit -m "$ACTUAL_VERSION"
 
-echo "Publishing to npm..."
-npm publish
+echo "Staging for npm..."
+npm stage publish
 
 echo "Publishing to JSR..."
 npx -y jsr publish
