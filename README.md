@@ -180,17 +180,6 @@ npx junit2json junit.xml | jq .testsuite[].name
 npx junit2json junit.xml | jq .testsuite[].testcase[].classname
 ```
 
-# Releasing
-
-The Release workflow stages the npm package for approval and publishes to JSR
-and GitHub Releases without waiting for npm approval. Review and approve the
-staged package with 2FA on npmjs.com to make it available on npm. The
-pre-release workflow also stages its npm package with the `beta` tag.
-If a later release step fails, check the npm staging queue and the JSR and
-GitHub release states before retrying. A staged version cannot be staged again
-unless the existing submission is rejected; an approved version is already
-published and cannot be republished.
-
 # References
 JUnit XML format
 
