@@ -18,7 +18,7 @@ jobs:
           node-version-file: .tool-versions
           registry-url: 'https://registry.npmjs.org'
 
-      # Ensure npm 11.5.1 or later for trusted publishing
+      # Ensure npm 11.15.0 or later for staged publishing
       - name: Update npm
         run: npm install -g npm@latest
 
@@ -27,8 +27,8 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
 
-      # npm publish and push updated package.json
-      - name: prepublish to npm and jsr
+      # Stage on npm, publish on JSR, and push updated package.json
+      - name: Stage on npm and publish to JSR
         run: |
           npm run release:prepublish
           git push
