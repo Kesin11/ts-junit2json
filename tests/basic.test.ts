@@ -43,8 +43,44 @@ describe('Convert xml2js output tests', () => {
 
     assert.deepStrictEqual(parsed, {
       xmlns: "http://foo.com",
-      foo: 10
+      foo: "10"
     })
+  })
+
+  it('preserves string attributes and parses numeric attributes', async () => {
+    const xml = `
+    <testsuite id="0" name="123" package="" tests="1" time="1.5e2">
+      <testcase name="007" classname="1e3" time="1.5e2">
+        <failure message="123" type="2">failure</failure>
+      </testcase>
+      <properties>
+        <property name="1" value="2"/>
+      </properties>
+    </testsuite>
+    `
+    const parsed = await junit2json.parse(xml)
+
+    assert.deepStrictEqual(parsed, {
+      id: "0",
+      name: "123",
+      package: "",
+      tests: 1,
+      time: 150,
+      testcase: [{
+        name: "007",
+        classname: "1e3",
+        time: 150,
+        failure: [{
+          message: "123",
+          type: "2",
+          inner: "failure"
+        }]
+      }],
+      properties: [{
+        name: "1",
+        value: "2"
+      }]
+    } as junit2json.TestSuite)
   })
 
   it('array with $', async () => {
