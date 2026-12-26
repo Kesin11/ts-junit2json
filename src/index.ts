@@ -1,5 +1,27 @@
-import { parseStringPromise, processors } from 'xml2js'
+import { parseStringPromise } from 'xml2js'
 import type { convertableToString, OptionsV2  } from 'xml2js'
+
+const numericAttributes = new Set([
+  'assertions',
+  'disabled',
+  'errors',
+  'failures',
+  'skipped',
+  'tests',
+  'time'
+])
+
+const parseNumericAttributes = (value: string, name: string): string | number => {
+  const normalizedValue = value.trim()
+  if (!numericAttributes.has(name) || normalizedValue === '') return value
+
+  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalizedValue)) {
+    return value
+  }
+
+  const number = Number(normalizedValue)
+  return Number.isFinite(number) ? number : value
+}
 
 /** It represents a `<testsuites>` tag.  */
 export type TestSuites = {
@@ -80,7 +102,7 @@ export type Details = { message?: string, type?: string, inner?: string }
  */
 export const parse = async (xmlString: convertableToString, xml2jsOptions?: OptionsV2): Promise<TestSuites|TestSuite|undefined|null> => {
   const options = xml2jsOptions ?? {
-    attrValueProcessors: [processors.parseNumbers]
+    attrValueProcessors: [parseNumericAttributes]
   }
   const result = await parseStringPromise(xmlString, options)
   if (result === null) return null
